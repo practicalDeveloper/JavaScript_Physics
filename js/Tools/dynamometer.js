@@ -165,34 +165,31 @@ function Dynamometer(options) {
 Dynamometer.prototype = Object.create(Appliance.prototype);
 Dynamometer.prototype.constructor = Dynamometer;
 
-Dynamometer.prototype = {
 
-  /**
-   * draws entire Dynamometer
-   */
-  draw: function () {
+/**
+* draws entire Dynamometer
+*/
+Dynamometer.prototype.draw = function () {
     Appliance.prototype.draw.call(this);
     this.context.save();
     this.propsAppl.rotateCanvas();
     let indicators = this.propsDynam.drawFaceIndicators.bind(this);
     indicators();
     this.context.restore();
-  },// draw
+}; // draw
 
-  /**
-   * sets arrow indicator to value without animation
-   */
-  setStaticValue: function (valuePointer = 0) {
+
+Dynamometer.prototype.setStaticValue = function (valuePointer = 0) {
     this.fields.redrawPointer.call(this, valuePointer);
     this.value = valuePointer;
     this.valueOnChange(valuePointer);
-  }, // setStaticValue
+}; // setStaticValue
 
-  
-  /**
-   * sets arrow indicator to value with animation
-   */
-  setValue: async function (valuePointer = 0) {
+
+/**
+ * sets arrow indicator to value with animation
+ */
+Dynamometer.prototype.setValue = async function (valuePointer = 0) {
     let value = this.setStaticValue.bind(this);
     let context = this.context;
     let redraw = this.fields.redrawPointer.bind(this);
@@ -243,9 +240,5 @@ Dynamometer.prototype = {
     } // tick
 
     return tick(); //awaits for promise
-
-  }, // setValue
-
-
-} //Dynamometer.prototype
+}; // setValue
 
